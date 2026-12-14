@@ -87,9 +87,14 @@ erDiagram
 <script type="module">
   const blocks = document.querySelectorAll('pre > code.language-mermaid, .language-mermaid pre > code')
   if (blocks.length > 0) {
-    import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs').then(
+    import('https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs').then(
       async ({default: mermaid}) => {
-        mermaid.initialize({startOnLoad: false, theme: 'default'})
+        mermaid.initialize({
+          startOnLoad: true,
+          theme: 'redux-color',
+          look: 'classic',
+          layout: 'dagre',
+        })
         blocks.forEach((code) => {
           const pre = document.createElement('pre')
           pre.className = 'mermaid'
