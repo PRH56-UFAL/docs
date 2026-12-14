@@ -46,15 +46,3 @@ O site é estruturado em páginas principais, que são acessíveis através do m
 - **Sobre**: História e contexto geral do PRH-56;
 
 Consulte o [modelo de conteúdo]({{ '/modelo-de-conteudo.html' | relative_url }}) para ver os campos e relacionamentos das entidades exibidas nessas páginas.
-
-## Criar uma página de listagem com shortcode
-
-{: #listagem-com-shortcode}
-
-Uma nova listagem requer acesso ao repositório de código da aplicação e conhecimento de PHP e WordPress. O shortcode consulta os dados da entidade e renderiza a listagem.
-
-1. Prepare uma cópia local do repositório de código da aplicação.
-2. Implemente o shortcode, por exemplo `[lista_entidades]`, no código do tema e carregue a implementação pelo arquivo `functions.php` do tema ativo.
-3. Crie uma página no ambiente de teste, insira o shortcode e confira se a listagem é exibida corretamente.
-4. Sincronize as alterações com o repositório remoto da aplicação e confirme que o shortcode está disponível em produção.
-5. Em produção, [duplique uma página existente]({{ '/gestao-conteudo.html' | relative_url }}#duplicar-pagina), insira o shortcode e confira a listagem antes de publicar.
