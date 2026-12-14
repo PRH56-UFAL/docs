@@ -12,12 +12,12 @@ Dentro do WordPress, a linguagem de programação é PHP, com o uso de HTML, CSS
 
 ## Tecnologias
 
-- WordPress
-- PHP
-- HTML
-- CSS
-- JavaScript
-- MySQL
+- ![WordPress](https://img.shields.io/badge/WordPress-%23117AC9.svg?style=for-the-badge&logo=WordPress&logoColor=white)
+- ![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white)
+- ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
+- ![CSS](https://img.shields.io/badge/css-%23663399.svg?style=for-the-badge&logo=css&logoColor=white)
+- ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
+- ![MySQL](https://img.shields.io/badge/mysql-%234479A1.svg?style=for-the-badge&logo=mysql&logoColor=white)
 
 ## Plugins
 
@@ -48,6 +48,7 @@ O site é estruturado em páginas principais, que são acessíveis através do m
 Consulte o [modelo de conteúdo]({{ '/modelo-de-conteudo.html' | relative_url }}) para ver os campos e relacionamentos das entidades exibidas nessas páginas.
 
 ## Criar uma página de listagem com shortcode
+
 {: #listagem-com-shortcode}
 
 Uma nova listagem requer acesso ao repositório de código da aplicação e conhecimento de PHP e WordPress. O shortcode consulta os dados da entidade e renderiza a listagem.
