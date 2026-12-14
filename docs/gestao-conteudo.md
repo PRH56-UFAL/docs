@@ -144,7 +144,7 @@ flowchart LR
       async ({default: mermaid}) => {
         mermaid.initialize({
           startOnLoad: false,
-          theme: 'redux-color',
+          theme: 'neutral',
           look: 'classic',
           layout: 'dagre',
         })

@@ -159,7 +159,7 @@ Para classificar membros cadastrados antes da instalação, acesse **Ferramentas
       async ({default: mermaid}) => {
         mermaid.initialize({
           startOnLoad: true,
-          theme: 'redux-color',
+          theme: 'neutral',
           look: 'classic',
           layout: 'dagre',
         })
