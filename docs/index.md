@@ -19,28 +19,33 @@ O PRH-ANP tem como objetivo a formação/qualificação de talentos em temas de 
 - [Arquitetura]({{ '/arquitetura.html' | relative_url }}) descreve a estrutura do site, as tecnologias e as personalizações do WordPress.
 - [Modelo de conteúdo]({{ '/modelo-de-conteudo.html' | relative_url }}) reúne os tipos de conteúdo, seus campos e relacionamentos.
 
-## Diagrama de classes
+## Diagrama entidade-relacionamento
 
-Cada classe representa um tipo de conteúdo do WordPress. As setas mostram os relacionamentos cadastrados no ACF.
+O diagrama representa os tipos de conteúdo do WordPress e seus vínculos no ACF. No modelo conceitual, cada movimentação pertence a um edital, cada pesquisa pode ter um bolsista e um orientador, e publicações podem ter vários membros como autores.
 
 ```mermaid
-classDiagram
+erDiagram
     direction TB
     accTitle: Modelo de conteúdo do PRH-ANP 56/UFAL
     accDescr: Movimentações se vinculam a editais. Pesquisas se vinculam a membros como bolsistas ou orientadores, e publicações se vinculam a membros como autores.
 
-    class Edital {
+    EDITAL ||..o{ MOVIMENTACAO : "reúne"
+    PESQUISA }o..o| MEMBRO : "tem como bolsista"
+    PESQUISA }o..o| MEMBRO : "tem como orientador"
+    PUBLICACAO }o..o{ MEMBRO : "tem como autor"
+
+    EDITAL["Edital"] {
         Texto titulo
         Texto subtitulo
         Seletor status
     }
 
-    class Movimentacao["Movimentação"] {
+    MOVIMENTACAO["Movimentação"] {
         Texto titulo
         Arquivo arquivo
     }
 
-    class Membro {
+    MEMBRO["Membro"] {
         Texto nome
         Seletor cargo
         Texto curso
@@ -51,7 +56,7 @@ classDiagram
         Texto ano
     }
 
-    class Evento {
+    EVENTO["Evento"] {
         Texto titulo
         Texto descricao
         Texto local
@@ -59,29 +64,24 @@ classDiagram
         Data fim_evento
     }
 
-    class Noticia["Notícia"] {
+    NOTICIA["Notícia"] {
         WYSIWYG conteudo
         Data data
     }
 
-    class Pesquisa {
+    PESQUISA["Pesquisa"] {
         Texto numero_anp
         Texto ciclo
         Seletor area
         Texto laboratorio
     }
 
-    class Publicacao["Publicação"] {
+    PUBLICACAO["Publicação"] {
         Texto titulo
         Texto conferencfia
         Seletor areas
         URL link
     }
-
-    Movimentacao --> Edital : edital
-    Pesquisa --> Membro : bolsista
-    Pesquisa --> Membro : orientador
-    Publicacao --> Membro : autores_prh
 ```
 
 <script type="module">
