@@ -1,6 +1,12 @@
+---
+layout: default
+title: Gestão de conteúdo
+permalink: /gestao-conteudo.html
+---
+
 # Fluxo de cadastro e atualização de conteúdo
 
-O fluxo de cadastro e atualização de conteúdo no site é realizado através do painel administrativo do WordPress, que pode ser acessado no endereço eletrônico https://ctec.ufal.br/grupo/prh56/wp-admin/.
+Use o [painel administrativo do WordPress](https://ctec.ufal.br/grupo/prh56/wp-admin/) para cadastrar e atualizar o conteúdo do site. Consulte o [modelo de conteúdo]({{ '/modelo-de-conteudo.html' | relative_url }}) para ver os campos disponíveis em cada tipo de cadastro.
 
 ## Criando um novo conteúdo
 
@@ -16,6 +22,8 @@ A seguir, detalhamos algumas especificidades de entidades.
 
 Siga os passos acima para cadastrar um novo edital. Para cadastrar uma movimentação, selecione o edital ao qual a movimentação pertence no campo de relacionamento.
 
+Veja os campos de [Edital]({{ '/modelo-de-conteudo.html' | relative_url }}#edital) e [Movimentação]({{ '/modelo-de-conteudo.html' | relative_url }}#movimentacao).
+
 ### Notícia
 
 Para definir a imagem destacada da notícia, utilize o campo "Imagem destacada" no painel administrativo do WordPress. A imagem destacada será exibida na listagem de notícias e na página individual da notícia.
@@ -23,6 +31,8 @@ Para definir a imagem destacada da notícia, utilize o campo "Imagem destacada" 
 ### Membro
 
 Deve ser inserida uma imagem de perfil no campo "Foto" na lateral direita do painel administrativo do WordPress. A imagem será exibida na listagem de membros.
+
+Veja os [campos e as regras de classificação de membros]({{ '/modelo-de-conteudo.html' | relative_url }}#membro).
 
 ## Atualizando um conteúdo existente
 
@@ -36,6 +46,7 @@ Deve ser inserida uma imagem de perfil no campo "Foto" na lateral direita do pai
 ## Criando uma nova página
 
 ### Método 1: Duplicando uma página existente
+{: #duplicar-pagina}
 
 Este método é preferível para manter a consistência do layout e da estrutura do site, especialmente para páginas que compartilham o mesmo modelo de conteúdo.
 
@@ -52,16 +63,4 @@ Este método é preferível para manter a consistência do layout e da estrutura
 3. Preencha o título e o conteúdo da nova página conforme necessário.
 4. Clique em "Publicar" para salvar a nova página no site.
 
-### Método 3 (EXCEÇÃO): Criando uma página de listagem de entidades
-
-Para tal, será necessário criar um shortcode personalizado que busque e exiba os dados da entidade desejada, o que pode ser feito através do editor de código do tema. Este método é mais avançado e requer conhecimento em PHP e na estrutura do WordPress.
-
-1. Configure o repositório Git do projeto localmente, conforme descrito no guia de desenvolvimento em [README.md](../README.md).
-2. Crie o shortcode personalizado (exemplo: `[lista_entidades]`) no editor de código do tema, seguindo as melhores práticas de programação em PHP.
-3. Importe o shortcode no arquivo `functions.php` do tema ativo.
-4. Teste o shortcode em uma página de teste para garantir que ele funcione corretamente:
-5. Crie uma nova página de teste no painel administrativo do WordPress.
-6. Insira o shortcode `[lista_entidades]` no conteúdo da página.
-7. Visualize a página para verificar se a listagem das entidades está sendo exibida corretamente.
-8. Sincronize as alterações com o repositório remoto.
-9. No ambiente de produção, crie uma nova página utilizando o método 1 deste guia e insira o shortcode `[lista_entidades]` no conteúdo da página para exibir a listagem das entidades desejadas.
+Para exibir uma listagem de entidades em uma nova página, consulte o [procedimento de criação de listagens com shortcode]({{ '/arquitetura.html' | relative_url }}#listagem-com-shortcode).

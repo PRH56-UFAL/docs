@@ -1,0 +1,10 @@
+title: PRH-ANP 56/UFAL
+description: Guia de gestão de conteúdo e referência técnica do site institucional do PRH-ANP 56/UFAL.
+lang: pt-BR
+theme: minima
+
+header_pages:
+  - index.md
+  - gestao-conteudo.md
+  - arquitetura.md
+  - modelo-de-conteudo.md
